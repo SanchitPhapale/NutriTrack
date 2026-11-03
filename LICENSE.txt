@@ -1,0 +1,1 @@
+NutriTrack starter project. You may modify and deploy this project for personal use. Third-party assets and libraries remain subject to their respective licenses.

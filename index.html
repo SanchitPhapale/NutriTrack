@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <meta name="description" content="NutriTrack — a practical food diary, nutrient calculator and nutrition dashboard.">
+  <title>NutriTrack — Eat Smart. Track Better.</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard"><span class="brand-mark">N</span><span>Nutri<span
+            class="brand-light">Track</span><small>PERSONAL NUTRITION</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a href="#dashboard" class="nav-link active" data-view="dashboard"><span>▦</span> Overview</a>
+        <a href="#diary" class="nav-link" data-view="diary"><span>☷</span> Food diary</a>
+        <a href="#foods" class="nav-link" data-view="foods"><span>⌕</span> Food database</a>
+        <a href="#analysis" class="nav-link" data-view="analysis"><span>◉</span> Nutrient analysis</a>
+        <a href="#history" class="nav-link" data-view="history"><span>◷</span> 7-day history</a>
+        <a href="#recipes" class="nav-link" data-view="recipes"><span>♨</span> My recipes</a>
+      </nav>
+      <div class="side-label side-label-spaced">PERSONAL</div>
+      <nav class="side-nav">
+        <a href="#profile" class="nav-link" data-view="profile"><span>♙</span> My profile <em>Optional</em></a>
+        <a href="#settings" class="nav-link" data-view="settings"><span>⚙</span> Settings</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-tip"><span class="tip-icon">✦</span><strong>Small steps add up.</strong>
+          <p>Build awareness, one meal at a time.</p>
+        </div>
+        <div class="local-status"><span class="status-dot"></span> Your data is stored on this device</div>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-btn mobile-menu" id="menuToggle" aria-label="Open menu">☰</button>
+          <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbTitle">Overview</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <div class="live-date"><span class="live-dot"></span><span id="liveDate">Today</span><b
+              id="liveClock">--:--</b></div>
+          <button class="icon-btn theme-toggle" id="themeToggle" title="Toggle light/dark theme"
+            aria-label="Toggle theme">☾</button>
+          <button class="avatar" id="profileShortcut" title="Profile">S</button>
+        </div>
+      </header>
+      <div class="content-wrap">
+        <section class="view active" id="view-dashboard">
+          <div class="welcome-row">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> YOUR DAILY WELLNESS SNAPSHOT</div>
+              <h1>Eat well. <span>Feel well.</span></h1>
+              <p class="page-intro">A clearer picture of what you eat, the nutrients you get, and the habits you build.
+              </p>
+            </div>
+            <div class="welcome-date"><span>YOUR DAY</span><strong id="todayLabel">Today</strong><small
+                id="todayFullDate"></small></div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-copy"><span class="hero-kicker">YOUR DAILY FOOD JOURNAL</span>
+              <h2>Make every meal<br>count.</h2>
+              <p>Log what you eat and understand your nutrition with a little more clarity.</p><button
+                class="btn btn-white" data-go="diary">＋ Add food to diary <span>→</span></button>
+            </div>
+            <div class="hero-image" role="img" aria-label="Fresh healthy food"></div>
+            <div class="hero-orb orb-one"></div>
+            <div class="hero-orb orb-two"></div>
+          </div>
+          <div class="section-heading">
+            <div>
+              <h2>Today's overview</h2>
+              <p>Your intake at a glance</p>
+            </div><button class="text-button" data-go="analysis">Full nutrient analysis →</button>
+          </div>
+          <div class="stats-grid">
+            <article class="metric-card calorie-card">
+              <div class="metric-top"><span>Calories consumed</span><span class="metric-icon peach">✦</span></div>
+              <div class="metric-value"><strong id="dashCalories">0</strong><small>kcal</small></div>
+              <div class="metric-foot">
+                <div class="progress-track"><span id="calorieBar"></span></div><span id="calorieTargetText">Set a daily
+                  target</span>
+              </div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>Protein</span><span class="metric-icon green">◈</span></div>
+              <div class="metric-value"><strong id="dashProtein">0</strong><small>g</small></div>
+              <div class="metric-foot">
+                <div class="mini-track"><span id="proteinBar"></span></div><span id="proteinTargetText">Daily
+                  total</span>
+              </div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>Carbohydrates</span><span class="metric-icon blue">⌁</span></div>
+              <div class="metric-value"><strong id="dashCarbs">0</strong><small>g</small></div>
+              <div class="metric-foot">
+                <div class="mini-track"><span id="carbsBar"></span></div><span>Daily total</span>
+              </div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>Fat</span><span class="metric-icon yellow">◒</span></div>
+              <div class="metric-value"><strong id="dashFat">0</strong><small>g</small></div>
+              <div class="metric-foot">
+                <div class="mini-track"><span id="fatBar"></span></div><span>Daily total</span>
+              </div>
+            </article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel macro-panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Macro balance</h3>
+                  <p>Calories from each macronutrient</p>
+                </div><span class="subtle-tag">TODAY</span>
+              </div>
+              <div class="macro-content">
+                <div class="donut-wrap"><canvas id="macroChart" aria-label="Macronutrient doughnut chart"></canvas>
+                  <div class="donut-center"><strong id="macroTotal">0</strong><small>kcal</small></div>
+                </div>
+                <div class="macro-legend">
+                  <div><i class="legend-dot protein-dot"></i><span>Protein</span><b id="macroProtein">0 g</b></div>
+                  <div><i class="legend-dot carbs-dot"></i><span>Carbs</span><b id="macroCarbs">0 g</b></div>
+                  <div><i class="legend-dot fat-dot"></i><span>Fat</span><b id="macroFat">0 g</b></div>
+                </div>
+              </div>
+            </article>
+            <article class="panel target-panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Daily energy</h3>
+                  <p>Consumed versus your target</p>
+                </div><span class="subtle-tag">CALORIES</span>
+              </div>
+              <div class="energy-number"><strong id="energyConsumed">0</strong><span> / <b id="energyTarget">2000</b>
+                  kcal</span></div>
+              <div class="energy-track"><span id="energyProgress"></span></div>
+              <div class="energy-foot"><span id="energyRemaining">2,000 kcal remaining</span><span
+                  id="burnedLabel">Burned: 0 kcal</span></div>
+              <div class="burn-row"><label for="burnedInput">Today's calories burned</label>
+                <div class="input-with-unit"><input id="burnedInput" type="number" min="0"
+                    placeholder="e.g. 350"><span>kcal</span><button class="btn btn-small" id="saveBurned">Save</button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="dashboard-grid lower-grid">
+            <article class="panel weekly-panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Weekly calorie trend</h3>
+                  <p>Your last seven days</p>
+                </div><button class="text-button" data-go="history">View history →</button>
+              </div>
+              <div class="chart-box"><canvas id="weeklyChart" aria-label="Seven day calorie chart"></canvas></div>
+            </article>
+            <article class="panel diary-preview">
+              <div class="panel-heading">
+                <div>
+                  <h3>Today's food diary</h3>
+                  <p id="diaryCount">Nothing logged yet</p>
+                </div><button class="text-button" data-go="diary">See all →</button>
+              </div>
+              <div id="dashboardFoodList" class="compact-food-list">
+                <div class="empty-state small-empty"><span>＋</span>
+                  <p>Your meals will appear here.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="insight-strip"><span class="insight-symbol">✧</span>
+            <div><strong>A gentle reminder</strong>
+              <p>Nutrition values are estimates. Use consistent portions and trusted food labels for the most accurate
+                tracking.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-diary">
+          <div class="page-title-row">
+            <div>
+              <div class="eyebrow">DAILY JOURNAL</div>
+              <h1>Food diary</h1>
+              <p class="page-intro">Add foods, set portions and keep track of today's meals.</p>
+            </div>
+            <div class="date-picker-wrap"><label for="diaryDate">Selected date</label><input type="date" id="diaryDate">
+            </div>
+          </div>
+          <div class="diary-summary stats-grid compact-stats">
+            <article class="metric-card"><span class="metric-label">Energy</span>
+              <div class="metric-value"><strong id="diaryCalories">0</strong><small>kcal</small></div>
+            </article>
+            <article class="metric-card"><span class="metric-label">Protein</span>
+              <div class="metric-value"><strong id="diaryProtein">0</strong><small>g</small></div>
+            </article>
+            <article class="metric-card"><span class="metric-label">Carbs</span>
+              <div class="metric-value"><strong id="diaryCarbs">0</strong><small>g</small></div>
+            </article>
+            <article class="metric-card"><span class="metric-label">Fat</span>
+              <div class="metric-value"><strong id="diaryFat">0</strong><small>g</small></div>
+            </article>
+          </div>
+          <div class="panel add-food-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Add food</h3>
+                <p>Search the database and choose your portion</p>
+              </div><span class="subtle-tag">FOOD CALCULATOR</span>
+            </div>
+            <div class="add-food-form">
+              <div class="field food-search-field"><label for="foodSearch">Search food</label>
+                <div class="search-input"><span>⌕</span><input id="foodSearch" type="search"
+                    placeholder="Try apple, cooked rice, dal tadka..."><kbd>⌘ K</kbd></div>
+                <div id="searchResults" class="search-results hidden"></div>
+              </div>
+              <div class="field"><label for="foodQty">Quantity</label>
+                <div class="quantity-input"><input type="number" id="foodQty" value="100" min="0.1" step="any"><select
+                    id="foodUnit">
+                    <option value="g">grams (g)</option>
+                    <option value="kg">kilograms (kg)</option>
+                    <option value="ml">millilitres (ml)</option>
+                    <option value="piece">pieces (approx. 100 g)</option>
+                  </select></div>
+              </div>
+              <div class="field"><label for="mealType">Meal</label><select id="mealType">
+                  <option>Breakfast</option>
+                  <option>Lunch</option>
+                  <option>Dinner</option>
+                  <option>Snacks</option>
+                </select></div><button class="btn add-btn" id="addFoodBtn" disabled>＋ Add food</button>
+            </div>
+            <div class="selected-food-hint" id="selectedFoodHint">Choose a food from search results to see its nutrition
+              and add it to your diary.</div>
+          </div>
+          <div id="mealSections"></div>
+          <div class="panel table-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Complete nutrient totals</h3>
+                <p>Combined nutrition for the selected day</p>
+              </div><button class="btn btn-outline btn-small" id="exportCsv">↓ Export CSV</button>
+            </div>
+            <div class="table-scroll">
+              <table class="nutrient-table">
+                <thead>
+                  <tr>
+                    <th>Nutrient</th>
+                    <th>Daily total</th>
+                    <th>Unit</th>
+                  </tr>
+                </thead>
+                <tbody id="nutrientTotals"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-foods">
+          <div class="page-title-row">
+            <div>
+              <div class="eyebrow">EXPLORE THE DATABASE</div>
+              <h1>Food database</h1>
+              <p class="page-intro">Browse raw ingredients, everyday meals and prepared dishes.</p>
+            </div><button class="btn" id="openCustomFood">＋ Create custom food</button>
+          </div>
+          <div class="food-toolbar">
+            <div class="search-input wide-search"><span>⌕</span><input type="search" id="databaseSearch"
+                placeholder="Search foods, ingredients or dishes..."></div><select id="categoryFilter">
+              <option value="All">All categories</option>
+            </select><select id="prepFilter">
+              <option value="All">All preparations</option>
+              <option>Raw</option>
+              <option>Cooked</option>
+              <option>Prepared</option>
+              <option>Ready</option>
+            </select>
+          </div>
+          <div class="category-chips" id="categoryChips"></div>
+          <div class="food-count-row"><span id="foodCount">Foods</span><span>Nutrition values shown per 100 g unless
+              noted</span></div>
+          <div class="food-grid" id="foodGrid"></div>
+        </section>
+
+        <section class="view" id="view-analysis">
+          <div class="eyebrow">UNDERSTAND YOUR INTAKE</div>
+          <h1>Nutrient analysis</h1>
+          <p class="page-intro">A detailed view of the nutrients in your selected day's food diary.</p>
+          <div class="analysis-highlight">
+            <div><span>TOTAL DAILY ENERGY</span><strong id="analysisCalories">0 <small>kcal</small></strong>
+              <p id="analysisFoodCount">Add foods to see your analysis.</p>
+            </div>
+            <div class="analysis-ring"><canvas id="analysisMacroChart"></canvas></div>
+          </div>
+          <div class="analysis-grid" id="analysisCards"></div>
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Micronutrient details</h3>
+                <p>Vitamins and minerals recorded from your foods</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="nutrient-table">
+                <thead>
+                  <tr>
+                    <th>Nutrient</th>
+                    <th>Amount</th>
+                    <th>Reference guide*</th>
+                  </tr>
+                </thead>
+                <tbody id="microTable"></tbody>
+              </table>
+            </div>
+            <p class="footnote">*General adult reference values for context only; requirements vary by age, sex,
+              pregnancy, health and country. Not a medical assessment.</p>
+          </div>
+        </section>
+
+        <section class="view" id="view-history">
+          <div class="eyebrow">YOUR RECENT JOURNEY</div>
+          <h1>Seven-day history</h1>
+          <p class="page-intro">Look back at your food diary and see patterns across the week.</p>
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Daily energy intake</h3>
+                <p>Calories recorded for the last seven days</p>
+              </div>
+            </div>
+            <div class="history-chart"><canvas id="historyChart"></canvas></div>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </section>
+
+        <section class="view" id="view-recipes">
+          <div class="eyebrow">YOUR KITCHEN NOTES</div>
+          <h1>My recipes</h1>
+          <p class="page-intro">Create a recipe from ingredients and calculate its approximate nutrition per serving.
+          </p>
+          <div class="panel recipe-builder">
+            <div class="panel-heading">
+              <div>
+                <h3>Recipe builder</h3>
+                <p>Add ingredients from the food database</p>
+              </div>
+            </div>
+            <div class="recipe-fields">
+              <div class="field"><label for="recipeName">Recipe name</label><input id="recipeName"
+                  placeholder="e.g. Homemade vegetable curry"></div>
+              <div class="field"><label for="recipeServings">Number of servings</label><input type="number" min="1"
+                  value="2" id="recipeServings"></div>
+            </div>
+            <div class="recipe-add-row">
+              <div class="field"><label for="recipeFoodSearch">Ingredient</label><input id="recipeFoodSearch"
+                  list="foodOptions" placeholder="Search ingredient"></div><datalist id="foodOptions"></datalist>
+              <div class="field"><label for="recipeQty">Quantity (g)</label><input type="number" id="recipeQty"
+                  value="100" min="1"></div><button class="btn" id="addIngredient">Add ingredient</button>
+            </div>
+            <div id="recipeIngredients" class="ingredient-list">
+              <p class="muted">No ingredients added yet.</p>
+            </div><button class="btn" id="saveRecipe">Save recipe</button>
+            <div id="recipeResult" class="recipe-result"></div>
+          </div>
+          <div class="saved-recipes" id="savedRecipes"></div>
+        </section>
+
+        <section class="view" id="view-profile">
+          <div class="eyebrow">OPTIONAL PERSONAL SETTINGS</div>
+          <h1>My profile</h1>
+          <p class="page-intro">You can use NutriTrack without a profile. Add details only if you'd like optional
+            estimates and personal targets.</p>
+          <form class="panel profile-form" id="profileForm">
+            <div class="panel-heading">
+              <div>
+                <h3>About you</h3>
+                <p>All fields are optional and saved on this device.</p>
+              </div><span class="subtle-tag">OPTIONAL</span>
+            </div>
+            <div class="profile-grid">
+              <div class="field"><label for="pName">Name</label><input id="pName" placeholder="Your name"></div>
+              <div class="field"><label for="pAge">Age</label><input id="pAge" type="number" min="1" max="120"
+                  placeholder="Years"></div>
+              <div class="field"><label for="pGender">Gender (optional)</label><select id="pGender">
+                  <option value="">Prefer not to say</option>
+                  <option value="female">Female</option>
+                  <option value="male">Male</option>
+                  <option value="other">Other</option>
+                </select></div>
+              <div class="field"><label for="pWeight">Weight</label>
+                <div class="input-unit"><input id="pWeight" type="number" min="1" step="0.1"
+                    placeholder="e.g. 65"><span>kg</span></div>
+              </div>
+              <div class="field"><label for="pHeight">Height</label>
+                <div class="input-unit"><input id="pHeight" type="number" min="1" step="0.1"
+                    placeholder="e.g. 170"><span>cm</span></div>
+              </div>
+              <div class="field"><label for="pActivity">Activity level</label><select id="pActivity">
+                  <option value="">Choose if known</option>
+                  <option value="1.2">Mostly sitting</option>
+                  <option value="1.375">Light activity</option>
+                  <option value="1.55">Moderate activity</option>
+                  <option value="1.725">Very active</option>
+                  <option value="1.9">Extra active</option>
+                </select></div>
+              <div class="field"><label for="pGoal">Goal</label><select id="pGoal">
+                  <option value="">No goal selected</option>
+                  <option>Maintain weight</option>
+                  <option>Lose weight</option>
+                  <option>Gain weight</option>
+                  <option>Improve food quality</option>
+                </select></div>
+              <div class="field"><label for="pDiet">Diet preference</label><select id="pDiet">
+                  <option value="">No preference</option>
+                  <option>Vegetarian</option>
+                  <option>Vegan</option>
+                  <option>Eggetarian</option>
+                  <option>Non-vegetarian</option>
+                </select></div>
+              <div class="field"><label for="pAllergies">Food allergies / avoid</label><input id="pAllergies"
+                  placeholder="Optional"></div>
+              <div class="field"><label for="pWater">Daily water target</label>
+                <div class="input-unit"><input id="pWater" type="number" min="0" step="0.1"
+                    placeholder="e.g. 2.5"><span>litres</span></div>
+              </div>
+            </div>
+            <div class="profile-target">
+              <div><strong>Daily calorie target</strong>
+                <p>Optional target. You can change it any time.</p>
+              </div>
+              <div class="input-unit target-input"><input id="pCalories" type="number" min="500" max="10000"
+                  placeholder="2000"><span>kcal</span></div>
+            </div>
+            <div class="form-actions"><button class="btn" type="submit">Save profile</button><button
+                class="btn btn-outline" type="button" id="clearProfile">Clear profile</button></div>
+          </form>
+          <div class="panel bmi-panel" id="bmiPanel">
+            <h3>Your optional estimates</h3>
+            <p>Add height and weight to see a BMI estimate. BMI is a screening measure, not a diagnosis.</p>
+            <div id="bmiResult" class="bmi-result">No profile measurements added.</div>
+          </div>
+        </section>
+
+        <section class="view" id="view-settings">
+          <div class="eyebrow">MAKE IT YOURS</div>
+          <h1>Settings</h1>
+          <p class="page-intro">Manage your daily targets, appearance and locally stored data.</p>
+          <div class="panel settings-panel">
+            <h3>Daily nutrition targets</h3>
+            <p>General starting points. Adjust these to your needs or professional advice.</p>
+            <form id="targetsForm" class="target-grid">
+              <div class="field"><label for="tCalories">Calories (kcal)</label><input type="number" id="tCalories"
+                  min="500" max="10000"></div>
+              <div class="field"><label for="tProtein">Protein (g)</label><input type="number" id="tProtein" min="1">
+              </div>
+              <div class="field"><label for="tCarbs">Carbohydrates (g)</label><input type="number" id="tCarbs" min="1">
+              </div>
+              <div class="field"><label for="tFat">Fat (g)</label><input type="number" id="tFat" min="1"></div><button
+                class="btn">Save targets</button>
+            </form>
+          </div>
+          <div class="panel settings-panel">
+            <h3>Appearance</h3>
+            <p>Choose the theme that feels comfortable.</p>
+            <div class="theme-options"><button class="theme-option" data-theme="light"><span
+                  class="theme-preview light-preview"></span><strong>Light</strong></button><button class="theme-option"
+                data-theme="dark"><span class="theme-preview dark-preview"></span><strong>Dark</strong></button></div>
+          </div>
+          <div class="panel settings-panel">
+            <h3>Your data</h3>
+            <p>Your diary, profile and recipes are stored in this browser on this device. Clearing browser data can
+              remove them.</p>
+            <div class="data-actions"><button class="btn btn-outline" id="backupData">↓ Download backup</button><label
+                class="btn btn-outline file-label">↑ Restore backup<input type="file" id="restoreData"
+                  accept="application/json" hidden></label><button class="btn btn-danger" id="clearDiary">Clear diary
+                data</button></div>
+          </div>
+          <div class="panel settings-panel">
+            <h3>About nutrition data</h3>
+            <p>The bundled starter database contains common raw ingredients and prepared foods. Values are generic
+              estimates per 100 g and can differ by variety, brand, cooking method and recipe. Add custom foods for
+              package-label accuracy. Missing micronutrients are not treated as zero in the source data where
+              unavailable.</p>
+          </div>
+        </section>
+      </div>
+      <footer class="footer"><span>© <span id="year"></span> NutriTrack. Built for mindful everyday
+          nutrition.</span><span>Designed with care by <a href="https://sanchitbuilds.vercel.app/" target="_blank"
+            rel="noopener noreferrer">SanchitBuilds.com ↗</a></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="foodModal" class="food-modal">
+    <form method="dialog"><button class="modal-close" aria-label="Close">×</button></form>
+    <div id="foodModalContent"></div>
+  </dialog>
+  <dialog id="customFoodModal" class="food-modal">
+    <form method="dialog"><button class="modal-close" aria-label="Close">×</button></form>
+    <div class="modal-content">
+      <div class="eyebrow">EXPAND YOUR FOOD LIST</div>
+      <h2>Create a custom food</h2>
+      <p>Enter nutrition values from a trusted label or recipe, per 100 g.</p>
+      <form id="customFoodForm" class="custom-food-form">
+        <div class="field"><label>Food name</label><input name="name" required
+            placeholder="e.g. Homemade cabbage sabzi"></div>
+        <div class="field"><label>Category</label><select name="category">
+            <option>Custom</option>
+            <option>Fruits</option>
+            <option>Vegetables</option>
+            <option>Indian meals</option>
+            <option>Grains</option>
+            <option>Dairy</option>
+            <option>Snacks</option>
+            <option>Other</option>
+          </select></div>
+        <div class="field"><label>Preparation</label><select name="preparation">
+            <option>Prepared</option>
+            <option>Raw</option>
+            <option>Cooked</option>
+            <option>Ready</option>
+          </select></div>
+        <div class="custom-nutrient-grid" id="customNutrientFields"></div><button class="btn">Save custom food</button>
+      </form>
+    </div>
+  </dialog>
+  <script>
+    // Service worker registration is handled by script.js after the page loads.
+  </script>
+</body>
+
+</html>

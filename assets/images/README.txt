@@ -1,0 +1,1 @@
+The hero banner currently uses a remote Unsplash image. Replace with locally licensed images here for fully offline image availability.
