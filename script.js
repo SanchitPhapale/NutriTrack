@@ -59,15 +59,20 @@ function initNavigation() {
     });
 
     // Automatically close mobile sidebar when scrolling the page
+// Automatically close sidebar only when scrolling outside it
 document.addEventListener("scroll", (e) => {
     const isMobile = window.matchMedia("(max-width: 800px)").matches;
 
     if (!isMobile) return;
 
-    // Don't close if the user is scrolling inside the sidebar
-    if (sidebar.contains(e.target)) return;
+    // Ignore scrolling inside the sidebar
+    if (e.target.closest && e.target.closest("#sidebar")) {
+        return;
+    }
 
+    // Close sidebar when main page scrolls
     sidebar.classList.remove("open");
+
 }, {
     capture: true,
     passive: true

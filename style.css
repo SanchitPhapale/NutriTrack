@@ -1839,7 +1839,10 @@ h1 span {
     .sidebar {
         transform: translateX(-100%);
         transition: transform .25s;
-        box-shadow: var(--shadow)
+        box-shadow: var(--shadow);
+        overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
     }
 
     .sidebar.open {
